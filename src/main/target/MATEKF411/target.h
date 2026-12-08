@@ -17,6 +17,14 @@
 
 #pragma once
 
+#undef HSE_VALUE
+#define HSE_VALUE 25000000
+
+#define USE_OPTICAL_FLOW
+#define USE_RANGEFINDER
+#define USE_RANGEFINDER_MSP
+#define SKIP_CLI_COMMAND_HELP
+
 #define TARGET_BOARD_IDENTIFIER "MK41"
 
 #define USBD_PRODUCT_STRING  "MatekF411"
