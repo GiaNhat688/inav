@@ -15,8 +15,9 @@ jobs:
           mkdir build && cd build
           cmake ..
           make MATEKF411 -j$(nproc)
+          ls -lh *.hex
       - name: Upload HEX
         uses: actions/upload-artifact@v4
         with:
           name: inav_7.1.2_MATEKF411_25MHz
-          path: build/bin/inav_7.1.2_MATEKF411.hex
+          path: build/*.hex
