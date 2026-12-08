@@ -1,0 +1,22 @@
+name: Build INAV 7.1.2 MATEKF411 25MHz
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake gcc-arm-none-eabi binutils-arm-none-eabi ruby python3
+      - name: Build MATEKF411
+        run: |
+          mkdir build && cd build
+          cmake ..
+          make MATEKF411 -j$(nproc)
+      - name: Upload HEX
+        uses: actions/upload-artifact@v4
+        with:
+          name: inav_7.1.2_MATEKF411_25MHz
+          path: build/bin/inav_7.1.2_MATEKF411.hex
