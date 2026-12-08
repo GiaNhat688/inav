@@ -20,6 +20,14 @@
 #undef HSE_VALUE
 #define HSE_VALUE 25000000
 
+// Tắt USB VCP để INAV tự động bật MSP (115200) trên UART1 (PA9/PA10)
+#undef USE_VCP
+
+// Mở thêm UART6 trên 2 chân PA11/PA12 (vốn của USB) để cắm MTF-01P
+#define USE_UART6
+#define UART6_TX_PIN PA11
+#define UART6_RX_PIN PA12
+
 #define USE_OPTICAL_FLOW
 #define USE_RANGEFINDER
 #define USE_RANGEFINDER_MSP
